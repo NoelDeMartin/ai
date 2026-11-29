@@ -15,7 +15,7 @@ Assume the code is functionally complete, apply your improvements following thes
     - If there aren't any changes, skip the review.
     - If the code is already clean, readable, and adheres to best practices, leave it as it is.
 
-3. **Gather project rules**: Run exactly `ai guidelines` in the shell in order to get rules that apply to the current changes.
+3. **Gather project rules**: Run exactly `ai guidelines` in the shell in order to get rules that apply to the current changes. If your environment runs shell commands in a sandbox, run it outside the sandbox — the `ai` CLI lives outside the workspace and won't be found inside a sandbox.
 
 4. **Special user requests (may be empty)**: <arguments />
 

@@ -1,6 +1,6 @@
 # Storybook
 
-Storybook isolates UI components for development and testing. You can browse the stories using Playwriter as well. If the server isn't already running in `http://localhost:6006`, you can start it using `vp run storybook`.
+Storybook isolates UI components for development and testing. You can browse the stories using Playwriter as well. If the server isn't already running in `http://localhost:6006`, you can start it using `vp run storybook`. If your environment runs shell commands in a sandbox, start Storybook outside the sandbox — it needs local network access to bind to a port.
 
 ## 1. Story Basics
 

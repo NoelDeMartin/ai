@@ -9,3 +9,4 @@ Create a new commit with the changes in the git staging area, following these ru
 - Before making the commit, show the complete commit message to the user and ask for confirmation.
 - Always append a Co-Authored-By: line with the agent/model used to perform the changes.
 - Look at the last 5 commit messages in the repository to follow a similar format.
+- If your environment runs shell commands in a sandbox, run `git commit` outside the sandbox — `.git/` is read-only inside a sandbox.

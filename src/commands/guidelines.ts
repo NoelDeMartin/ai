@@ -25,9 +25,10 @@ export default class GuidelinesCommand extends Command {
     }
 
     private async detectProjectStack(): Promise<string[]> {
-        const [composerJson, packageJson] = await Promise.all([
+        const [composerJson, packageJson, tsconfigJson] = await Promise.all([
             this.readProjectFile('composer.json'),
             this.readProjectFile('package.json'),
+            this.readProjectFile('tsconfig.json'),
         ]);
         const stack: string[] = [];
 
@@ -45,6 +46,10 @@ export default class GuidelinesCommand extends Command {
 
         if (packageJson && (packageJson.includes('vitest') || packageJson.includes('vite-plus'))) {
             stack.push('vitest');
+        }
+
+        if (tsconfigJson !== null || packageJson?.includes('typescript')) {
+            stack.push('typescript');
         }
 
         return stack;

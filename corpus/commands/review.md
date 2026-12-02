@@ -17,6 +17,12 @@ Focus on the **staged** changes (what will be committed) and check for:
 
 If there aren't any changes in the staging area, simply tell the user and don't review anything.
 
+## What NOT to review
+
+Unless explicitly told in the additional instructions, don't pay any attention to any of these:
+
+- **Backward compatibility:** Assume that the changes are part of a codebase that is in development. If backwards compatibility needs to be taken into account, it will be in a dedicated task (unless told otherwise).
+
 ## Output format
 
 - **Verdict**: “Ready to commit” or “Not ready”.

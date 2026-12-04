@@ -18,3 +18,7 @@ priority: 10
     - Liskov Substitution Principle: Objects of a superclass must be replaceable with objects of its subclasses without breaking the functionality of the program.
     - Interface Segregation Principle: Code should not be forced to depend on methods it does not use; it is better to have many small, specific interfaces than one large, general-purpose interface.
     - Dependency Inversion Principle: High-level modules should depend on abstractions (like interfaces), rather than relying directly on concrete, low-level implementations.
+
+## Style
+
+- Prefer using {} for conditionals and loops, even if they only contain one statement.

@@ -70,6 +70,36 @@ describe('install-commands command', () => {
             `);
     });
 
+    it('creates an explicit-only Codex skill using the invocation message', async () => {
+        const directory = resolve(os.homedir(), '.agents/skills/commit');
+
+        createVirtualFile(
+            'corpus/commands/commit.md',
+            `
+                ---
+                description: Create a new commit
+                ---
+
+                User message: <arguments />
+            `,
+        );
+
+        await testCommand(InstallCommandsCommand);
+
+        expect(vol.readFileSync(resolve(directory, 'SKILL.md'), 'utf-8')).toMatchInlineSnapshot(`
+            "---
+            name: commit
+            description: Create a new commit
+            ---
+
+            User message: Use any instructions the user included with this skill invocation.
+            "
+        `);
+        expect(vol.readFileSync(resolve(directory, 'agents/openai.yaml'), 'utf-8')).toBe(
+            'policy:\n  allow_implicit_invocation: false\n',
+        );
+    });
+
     it('replaces skill placeholders', async () => {
         // Arrange
         copyToVirtualFilesystem('corpus/skills/playwriter.md');
@@ -90,6 +120,9 @@ describe('install-commands command', () => {
         // Assert
         expect(
             vol.readFileSync(resolve(os.homedir(), '.gemini/skills/debug/SKILL.md'), 'utf-8'),
+        ).toContain(`Playwriter controls the user's Chrome browser via Playwright snippets`);
+        expect(
+            vol.readFileSync(resolve(os.homedir(), '.agents/skills/debug/SKILL.md'), 'utf-8'),
         ).toContain(`Playwriter controls the user's Chrome browser via Playwright snippets`);
         expect(
             vol.readFileSync(resolve(os.homedir(), '.claude/skills/debug/SKILL.md'), 'utf-8'),

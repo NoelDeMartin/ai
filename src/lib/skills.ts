@@ -6,18 +6,19 @@ import type { CorpusCommand } from '#/lib/corpus.ts';
 
 export interface SkillTarget {
     directory: string;
+    invocationPolicy: 'frontmatter' | 'openai-yaml';
     argumentsPlaceholder: string;
 }
 
-function renderSkill(command: CorpusCommand, argumentsPlaceholder: string): string {
+function renderSkill(command: CorpusCommand, target: SkillTarget): string {
     return [
         '---',
         `name: ${command.name}`,
         `description: ${command.description}`,
-        'disable-model-invocation: true',
+        ...(target.invocationPolicy === 'frontmatter' ? ['disable-model-invocation: true'] : []),
         '---',
         '',
-        command.prompt.replaceAll('<arguments />', argumentsPlaceholder).trim(),
+        command.prompt.replaceAll('<arguments />', target.argumentsPlaceholder).trim(),
         '',
     ].join('\n');
 }
@@ -27,5 +28,16 @@ export async function installSkill(command: CorpusCommand, target: SkillTarget):
     const commandPath = resolve(commandDir, 'SKILL.md');
 
     await mkdir(commandDir, { recursive: true });
-    await writeFile(commandPath, renderSkill(command, target.argumentsPlaceholder), 'utf8');
+    await writeFile(commandPath, renderSkill(command, target), 'utf8');
+
+    if (target.invocationPolicy === 'openai-yaml') {
+        const agentsDir = resolve(commandDir, 'agents');
+
+        await mkdir(agentsDir, { recursive: true });
+        await writeFile(
+            resolve(agentsDir, 'openai.yaml'),
+            'policy:\n  allow_implicit_invocation: false\n',
+            'utf8',
+        );
+    }
 }

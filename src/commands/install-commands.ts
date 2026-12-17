@@ -4,8 +4,21 @@ import { installSkill } from '#/lib/skills.ts';
 import type { SkillTarget } from '#/lib/skills.ts';
 
 const SKILL_TARGETS: SkillTarget[] = [
-    { directory: '.gemini/skills', argumentsPlaceholder: '{{args}}' },
-    { directory: '.claude/skills', argumentsPlaceholder: '$ARGUMENTS' },
+    {
+        directory: '.gemini/skills',
+        invocationPolicy: 'frontmatter',
+        argumentsPlaceholder: '{{args}}',
+    },
+    {
+        directory: '.claude/skills',
+        invocationPolicy: 'frontmatter',
+        argumentsPlaceholder: '$ARGUMENTS',
+    },
+    {
+        directory: '.agents/skills',
+        invocationPolicy: 'openai-yaml',
+        argumentsPlaceholder: 'Use any instructions the user included with this skill invocation.',
+    },
 ];
 
 export default class InstallCommandsCommand extends Command {
